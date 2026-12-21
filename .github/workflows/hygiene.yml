@@ -1,0 +1,23 @@
+name: hygiene
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Confirm no agent workflows
+        run: |
+          test -f AGENTS.md
+          # Exclude this file: the check text itself contains the forbidden name.
+          if grep -R --exclude=hygiene.yml -n "agent-run" .github/workflows; then
+            echo "release must not call agent-run"
+            exit 1
+          fi
