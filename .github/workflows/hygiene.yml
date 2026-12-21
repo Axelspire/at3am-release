@@ -16,7 +16,8 @@ jobs:
       - name: Confirm no agent workflows
         run: |
           test -f AGENTS.md
-          if grep -R "agent-run" .github/workflows; then
+          # Exclude this file: the check text itself contains the forbidden name.
+          if grep -R --exclude=hygiene.yml -n "agent-run" .github/workflows; then
             echo "release must not call agent-run"
             exit 1
           fi

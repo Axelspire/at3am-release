@@ -14,6 +14,7 @@ Released means a signed artefact published by this repo. A merge to product `mai
 
 ## Update log
 
+- **2026-12-21** — AT3HOOK-2: DCO checks the PR head; hygiene grep ignores its own workflow file.
 - **2026-12-21** — AT3HOOK-2: public hygiene files. No agent workflows.
 
 ## Related
